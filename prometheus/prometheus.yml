@@ -1,0 +1,28 @@
+# Global configuration
+global:
+  scrape_interval: 15s     # Scrape targets every 15 seconds.
+  evaluation_interval: 15s # Evaluate rules every 15 seconds.
+
+# Alertmanager configuration (Placeholder for future SIEM routing)
+alerting:
+  alertmanagers:
+    - static_configs:
+        - targets:
+          # - alertmanager:9093
+
+# Scrape configurations
+scrape_configs:
+  # 1. Prometheus Self-Monitoring
+  - job_name: 'prometheus'
+    static_configs:
+      - targets: ['localhost:9090']
+
+  # 2. Host Telemetry (Node Exporter) - Detects CPU/RAM spikes indicative of compromise
+  - job_name: 'host_infrastructure'
+    static_configs:
+      - targets: ['node_exporter:9100']
+
+  # 3. Container Telemetry (cAdvisor) - Monitors isolated Docker environments
+  - job_name: 'container_infrastructure'
+    static_configs:
+      - targets: ['cadvisor:8080']
